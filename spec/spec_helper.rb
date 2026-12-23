@@ -162,6 +162,8 @@ end
 RSpec.configure do |config|
   config.include RSpecMixin
   config.include Rack::Test::Methods
+  config.order = :random
+  config.default_formatter = "doc" if config.files_to_run.one?
 end
 
 RSpec::Matchers.define :be_a_valid_jwt_token do
