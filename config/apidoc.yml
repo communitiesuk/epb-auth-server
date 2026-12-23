@@ -1,4 +1,5 @@
 openapi: "3.0.0"
+
 info:
   title: Energy Performance of Buildings Register Auth Server
   description: >-
@@ -40,7 +41,7 @@ paths:
               $ref: '#/components/schemas/Client'
       responses:
         '201':
-          description: Client succesfully created
+          description: Client successfully created
           content:
             application/json:
               schema:
@@ -129,7 +130,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Client'
+              $ref: '#/components/schemas/ClientPatch'
       responses:
         '200':
           description: Client succesfully created
@@ -216,7 +217,7 @@ paths:
             example: "72d1d680-92ee-463a-98a8-f3e3973df038"
       responses:
         '200':
-          description: Client succesfully deleted
+          description: Client successfully deleted
         '401':
           description: Unauthenticated
           content:
@@ -405,9 +406,28 @@ components:
           example: ["scope:one", "scope:two"]
         supplemental:
           type: object
-          example:
-            test: yes
+          properties:
+            owner:
+              type: string
+              example: "Acme"
+            scheme_ids:
+              type: array
+              items:
+                type: string
+              example: ["1", "2"]
 
+    ClientPatch:
+      type: object
+      required: ["op", "scopes"]
+      properties:
+        op:
+          type: string
+          enum: ["add", "remove"]
+        scopes:
+          type: array
+          items:
+            type: string
+          example: ["scope:one", "scope:two"]
 
     OAuthClientAccessToken:
       type: object
