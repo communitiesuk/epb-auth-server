@@ -1,4 +1,3 @@
-require "json-schema"
 require "sinatra/activerecord"
 
 module Controller
@@ -59,8 +58,8 @@ module Controller
       required: %w[op scopes],
       properties: {
         op: {
-          "type": "string",
-          "pattern": "(?:add|remove)",
+          type: "string",
+          enum: %w[add remove],
         },
         scopes: {
           type: "array",

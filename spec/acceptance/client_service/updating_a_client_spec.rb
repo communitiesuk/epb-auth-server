@@ -429,7 +429,7 @@ describe "Acceptance: Updating a client" do
         end
 
         it "gives name invalid error message" do
-          expect(response.body[:errors].first[:title]).to eq "JSON failed schema validation. Error: The property '#/op' value \"delete\" did not match the regex '(?:add|remove)'"
+          expect(response.body[:errors].first[:title]).to eq "JSON failed schema validation. Error: The property '#/op' value \"delete\" did not match one of the following values: add, remove"
         end
       end
 
