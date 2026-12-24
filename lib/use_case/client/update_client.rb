@@ -12,8 +12,8 @@ module UseCase
         )
 
         client.name = name
-        client.scopes = scopes
-        client.supplemental = supplemental.nil? ? {} : supplemental
+        client.scopes = scopes || []
+        client.supplemental = supplemental || {}
 
         @container.client_gateway.update client
       end

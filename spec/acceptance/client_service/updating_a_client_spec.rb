@@ -10,7 +10,6 @@ describe "Acceptance: Updating a client" do
           make_request token do
             put "/api/client/#{client.id}",
                 {
-                  id: client.id,
                   name: "updated-client-name",
                   scopes: %w[scope:three scope:four],
                   supplemental: { owner: "us" },
@@ -51,9 +50,28 @@ describe "Acceptance: Updating a client" do
           make_request token do
             put "/api/client/#{client.id}",
                 {
-                  id: client.id,
                   name: "updated-client-name",
                   scopes: %w[scope:three scope:four],
+                }.to_json,
+                {
+                  "CONTENT_TYPE" => "application/json",
+                }
+          end
+        end
+
+        it "does not return an error" do
+          expect(response.status).to eq 200
+        end
+      end
+
+      describe "updating a client with missing scopes" do
+        let(:response) do
+          make_request token do
+            put "/api/client/#{client.id}",
+                {
+                  name: "updated-client-name",
+                  scopes: nil,
+                  supplemental: { owner: "us" },
                 }.to_json,
                 {
                   "CONTENT_TYPE" => "application/json",
@@ -101,7 +119,6 @@ describe "Acceptance: Updating a client" do
           make_request token do
             put "/api/client/#{client.id}",
                 {
-                  id: client.id,
                   scopes: %w[scope:three scope:four],
                   supplemental: { owner: "us" },
                 }.to_json,
@@ -129,7 +146,6 @@ describe "Acceptance: Updating a client" do
           make_request token do
             put "/api/client/#{client.id}",
                 {
-                  id: client.id,
                   name: "updated-client-name",
                   scopes: "scope:three scope:four",
                   supplemental: { owner: "us" },
@@ -149,36 +165,7 @@ describe "Acceptance: Updating a client" do
         end
 
         it "gives name invalid error message" do
-          expect(response.body[:errors].first[:title]).to eq "JSON failed schema validation. Error: The property '#/scopes' of type string did not match the following type: array"
-        end
-      end
-
-      describe "updating a client with missing scopes" do
-        let(:response) do
-          make_request token do
-            put "/api/client/#{client.id}",
-                {
-                  id: client.id,
-                  name: "updated-client-name",
-                  scopes: nil,
-                  supplemental: { owner: "us" },
-                }.to_json,
-                {
-                  "CONTENT_TYPE" => "application/json",
-                }
-          end
-        end
-
-        it "returns an error" do
-          expect(response.status).to eq 422
-        end
-
-        it "gives name invalid error code" do
-          expect(response.body[:errors].first[:code]).to eq "INVALID_REQUEST"
-        end
-
-        it "gives name invalid error message" do
-          expect(response.body[:errors].first[:title]).to eq "JSON failed schema validation. Error: The property '#/scopes' of type null did not match the following type: array"
+          expect(response.body[:errors].first[:title]).to eq "JSON failed schema validation. Error: The property '#/scopes' of type string did not match one or more of the following types: array, null"
         end
       end
 
@@ -189,7 +176,6 @@ describe "Acceptance: Updating a client" do
                 {
                   client:
                     {
-                      id: client.id,
                       scopes: %w[scope:three scope:four],
                       supplemental: nil,
                     },
@@ -210,7 +196,7 @@ describe "Acceptance: Updating a client" do
         end
 
         it "gives name invalid error message" do
-          expect(response.body[:errors].first[:title]).to eq "JSON failed schema validation. Error: The property '#/' did not contain a required property of 'id'"
+          expect(response.body[:errors].first[:title]).to eq "JSON failed schema validation. Error: The property '#/' did not contain a required property of 'name'"
         end
       end
 
@@ -219,7 +205,6 @@ describe "Acceptance: Updating a client" do
           make_request token do
             put "/api/client/#{client.id}",
                 {
-                  id: client.id,
                   scopes: "scope:three scope:four",
                   supplemental: { owner: "us" },
                 }

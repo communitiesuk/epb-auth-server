@@ -395,6 +395,7 @@ components:
 
     Client:
       type: object
+      required: ["name"]
       properties:
         name:
           type: string
@@ -413,8 +414,7 @@ components:
             scheme_ids:
               type: array
               items:
-                type: string
-              example: ["1", "2"]
+                type: integer
 
     ClientPatch:
       type: object

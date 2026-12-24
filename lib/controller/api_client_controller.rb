@@ -20,33 +20,9 @@ module Controller
             },
             scheme_ids: {
               type: %w[array null],
-            },
-          },
-        },
-      },
-    }.freeze
-
-    PUT_SCHEMA = {
-      type: "object",
-      required: %w[id name scopes],
-      properties: {
-        id: {
-          type: "string",
-        },
-        name: {
-          type: "string",
-        },
-        scopes: {
-          type: "array",
-        },
-        supplemental: {
-          type: %w[object null],
-          properties: {
-            owner: {
-              type: %w[string null],
-            },
-            scheme_ids: {
-              type: %w[array null],
+              items: {
+                type: "string",
+              },
             },
           },
         },
@@ -98,9 +74,9 @@ module Controller
     put prefix_route("/api/client/:clientId") do
       authorize scopes: %w[client:update]
 
-      request_data = request_body(PUT_SCHEMA)
+      request_data = request_body(POST_SCHEMA)
 
-      client = container.update_client_use_case.execute request_data[:id],
+      client = container.update_client_use_case.execute params["clientId"],
                                                         request_data[:name],
                                                         request_data[:scopes],
                                                         request_data[:supplemental]
