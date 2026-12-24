@@ -10,7 +10,6 @@ module Controller
 
     configure :development do
       set :host_authorization, { permitted_hosts: [] }
-      set :dump_errors, true
       set :show_exceptions, false
     end
 
