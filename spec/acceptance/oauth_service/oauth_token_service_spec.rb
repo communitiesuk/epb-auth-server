@@ -18,6 +18,10 @@ describe "Acceptance: OAuth token service" do
         expect(response.status).to eq 200
       end
 
+      it "returns json" do
+        expect(response.content_type).to eq "application/json"
+      end
+
       it "gives a response with a valid jwt based access_token" do
         expect(response.get(%i[access_token])).to be_a_valid_jwt_token
       end
@@ -66,6 +70,10 @@ describe "Acceptance: OAuth token service" do
         expect(response.status).to eq 200
       end
 
+      it "returns json" do
+        expect(response.content_type).to eq "application/json"
+      end
+
       it "gives a response with a valid jwt based access_token" do
         expect(response.get(%i[access_token])).to be_a_valid_jwt_token
       end
@@ -95,6 +103,10 @@ describe "Acceptance: OAuth token service" do
       it "gives a status of 401" do
         expect(response.status).to eq 401
       end
+
+      it "returns json" do
+        expect(response.content_type).to eq "application/json"
+      end
     end
   end
 
@@ -110,6 +122,10 @@ describe "Acceptance: OAuth token service" do
 
       it "gives a status of 401" do
         expect(response.status).to eq 401
+      end
+
+      it "returns json" do
+        expect(response.content_type).to eq "application/json"
       end
     end
   end

@@ -58,6 +58,7 @@ module Controller
       if settings.environment == :development
         json_response(500, error)
       else
+        content_type :text
         status 500
         "SERVER ERROR"
       end

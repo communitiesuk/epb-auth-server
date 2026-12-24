@@ -8,6 +8,7 @@ describe "Acceptance: NotFound" do
 
     it "returns an ok message" do
       expect(JSON.parse(response.body)["code"]).to eq "NOT_FOUND"
+      expect(response.content_type).to eq "application/json"
     end
   end
 
@@ -20,6 +21,7 @@ describe "Acceptance: NotFound" do
 
     it "returns an ok message" do
       expect(JSON.parse(response.body)["code"]).to eq "NOT_FOUND"
+      expect(response.content_type).to eq "application/json"
     end
   end
 end

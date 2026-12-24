@@ -111,7 +111,8 @@ module RSpecMixin
     response = post "/oauth/token"
 
     MockedResponse.new body: JSON.parse(response.body, symbolize_names: true),
-                       status: response.status
+                       status: response.status,
+                       content_type: response.content_type
   end
 
   def make_request(token = nil)
@@ -122,7 +123,8 @@ module RSpecMixin
     response = yield
 
     MockedResponse.new body: JSON.parse(response.body, symbolize_names: true),
-                       status: response.status
+                       status: response.status,
+                       content_type: response.content_type
   end
 
   def find_client_secret(client_id, secret)
@@ -146,11 +148,12 @@ module RSpecMixin
   end
 
   class MockedResponse
-    attr_reader :body, :status
+    attr_reader :body, :status, :content_type
 
-    def initialize(body:, status:)
+    def initialize(body:, status:, content_type:)
       @body = body
       @status = status
+      @content_type = content_type
     end
 
     def get(path)

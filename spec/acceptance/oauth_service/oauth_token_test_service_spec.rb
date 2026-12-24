@@ -16,6 +16,10 @@ describe "Acceptance: OAuth token test service" do
         expect(response.status).to eq 200
       end
 
+      it "returns json" do
+        expect(response.content_type).to eq "application/json"
+      end
+
       it "gives a response with the expected subject" do
         expect(response.get(%i[data subject])).to eq "test"
       end
@@ -28,6 +32,10 @@ describe "Acceptance: OAuth token test service" do
 
       it "gives a status of 401" do
         expect(response.status).to eq 401
+      end
+
+      it "returns json" do
+        expect(response.content_type).to eq "application/json"
       end
     end
   end

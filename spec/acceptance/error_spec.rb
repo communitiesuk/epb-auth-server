@@ -35,6 +35,7 @@ describe "Acceptance::Errors", type: :feature do
 
     it "does not display a verbose error message" do
       expect(last_response.body).to eq "SERVER ERROR"
+      expect(last_response.content_type).to eq "text/plain;charset=utf-8"
     end
 
     it "logs the error to the log file" do
@@ -59,6 +60,7 @@ describe "Acceptance::Errors", type: :feature do
 
     it "does not display a verbose error message" do
       expect(JSON.parse(last_response.body)).to eq("code" => "VALIDATION_ERROR", "errors" => { "foo" => "bar" })
+      expect(last_response.content_type).to eq "application/json"
     end
 
     it "does not log the error to the log file" do
@@ -79,6 +81,7 @@ describe "Acceptance::Errors", type: :feature do
 
     it "does not display a verbose error message" do
       expect(JSON.parse(last_response.body)).to eq("code" => "NOT_AUTHENTICATED")
+      expect(last_response.content_type).to eq "application/json"
     end
 
     it "does not log the error to the log file" do
@@ -99,6 +102,7 @@ describe "Acceptance::Errors", type: :feature do
 
     it "does not display a verbose error message" do
       expect(JSON.parse(last_response.body)).to eq("code" => "NOT_AUTHORIZED")
+      expect(last_response.content_type).to eq "application/json"
     end
 
     it "does not log the error to the log file" do
@@ -120,6 +124,7 @@ describe "Acceptance::Errors", type: :feature do
 
     it "displays the message" do
       expect(last_response.body).to include "boom"
+      expect(last_response.content_type).to eq "application/json"
     end
 
     it "logs the error to the log file" do

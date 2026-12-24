@@ -39,6 +39,8 @@ describe "Acceptance: Rotating a client secret" do
 
       it "tells the client they do not exist" do
         expect(response.status).to eq 404
+        expect(response.body).to eq({ code: "NOT_FOUND" })
+        expect(response.content_type).to eq "application/json"
       end
     end
   end
@@ -50,18 +52,22 @@ describe "Acceptance: Rotating a client secret" do
 
     it "tells the client they are not authenticated" do
       expect(response.status).to eq 401
+      expect(JSON.parse(response.body)).to eq("code" => "NOT_AUTHENTICATED")
+      expect(response.content_type).to eq "application/json"
     end
   end
 
   context "with another client's credentials" do
     let(:response) do
-      make_request create_token do
+      make_request create_token(id: "123") do
         post "/api/client/another-client-id/rotate-secret"
       end
     end
 
     it "tells the client they do not have permission to rotate the secret" do
       expect(response.status).to eq 403
+      expect(response.body).to eq({ error: "Your client (123) does not have permissions to update client another-client-id" })
+      expect(response.content_type).to eq "application/json"
     end
   end
 end

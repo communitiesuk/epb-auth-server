@@ -14,6 +14,10 @@ describe "Acceptance: Fetching details of a client" do
         expect(response.status).to eq 200
       end
 
+      it "returns json" do
+        expect(response.content_type).to eq "application/json"
+      end
+
       it "the fetched client has the right name" do
         expect(response.get(%i[data client name])).to eq client.name
       end
@@ -41,6 +45,10 @@ describe "Acceptance: Fetching details of a client" do
       it "returns a not found status code" do
         expect(response.status).to eq 404
       end
+
+      it "returns json" do
+        expect(response.content_type).to eq "application/json"
+      end
     end
   end
 
@@ -50,6 +58,10 @@ describe "Acceptance: Fetching details of a client" do
 
       it "returns an unauthenticated status code" do
         expect(response.status).to eq 401
+      end
+
+      it "returns json" do
+        expect(response.content_type).to eq "application/json"
       end
     end
   end
@@ -64,6 +76,10 @@ describe "Acceptance: Fetching details of a client" do
 
     it "returns an unauthorised status code" do
       expect(response.status).to eq 403
+    end
+
+    it "returns json" do
+      expect(response.content_type).to eq "application/json"
     end
   end
 end

@@ -8,6 +8,7 @@ describe "Acceptance: Healthcheck" do
 
     it "returns an ok message" do
       expect(JSON.parse(response.body)["message"]).to eq "ok"
+      expect(response.content_type).to eq "application/json"
     end
   end
 end

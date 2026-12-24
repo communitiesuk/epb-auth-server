@@ -25,7 +25,7 @@ module Controller
         )
 
       unless client
-        halt 401, { error: "Could not resolve client from request" }.to_json
+        json_response 401, { error: "Could not resolve client from request" }
       end
 
       token_expiry_length = FIFTEEN_MINUTES_IN_SECONDS

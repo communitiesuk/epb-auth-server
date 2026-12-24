@@ -121,14 +121,10 @@ module Controller
       authorize
 
       if params["clientId"] != env[:token].sub
-        halt 403,
-             {
-               error: sprintf(
-                 "Your client (%s) does not have permission to update client %s",
-                 env[:token].sub,
-                 params["clientId"],
-               ),
-             }.to_json
+        json_response 403, { error: <<~MESSAGE.squish }
+          Your client (#{env[:token].sub}) does not have permissions
+          to update client #{params['clientId']}
+        MESSAGE
       end
 
       client = container.rotate_a_client_secret_use_case.execute params["clientId"]

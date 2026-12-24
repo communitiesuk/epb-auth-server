@@ -17,6 +17,10 @@ describe "Acceptance: Creating a new client" do
         expect(response.status).to eq 201
       end
 
+      it "returns json" do
+        expect(response.content_type).to eq "application/json"
+      end
+
       it "returns a valid client id" do
         expect(response.get(%i[data client id])).to be_a_valid_uuid
       end
@@ -53,6 +57,10 @@ describe "Acceptance: Creating a new client" do
         expect(response.status).to eq 422
       end
 
+      it "returns json" do
+        expect(response.content_type).to eq "application/json"
+      end
+
       it "gives name invalid error code" do
         expect(response.body[:errors].first[:code]).to eq "INVALID_REQUEST"
       end
@@ -75,6 +83,10 @@ describe "Acceptance: Creating a new client" do
 
       it "returns a validation failure status" do
         expect(response.status).to eq 422
+      end
+
+      it "returns json" do
+        expect(response.content_type).to eq "application/json"
       end
 
       it "gives name invalid error code" do
@@ -106,6 +118,10 @@ describe "Acceptance: Creating a new client" do
         expect(response.status).to eq 201
       end
 
+      it "returns json" do
+        expect(response.content_type).to eq "application/json"
+      end
+
       it "returns the name correctly" do
         expect(response.get(%i[data client name])).to eq "client-with-scopes-and-supplemental-data"
       end
@@ -135,6 +151,10 @@ describe "Acceptance: Creating a new client" do
       expect(response.status).to eq 401
     end
 
+    it "returns json" do
+      expect(response.content_type).to eq "application/json"
+    end
+
     it "fails with an appropriate error message" do
       expect(response.get([:code])).to eq "NOT_AUTHENTICATED"
     end
@@ -149,6 +169,10 @@ describe "Acceptance: Creating a new client" do
 
     it "fails with an appropriate code" do
       expect(response.status).to eq 403
+    end
+
+    it "returns json" do
+      expect(response.content_type).to eq "application/json"
     end
 
     it "fails with an appropriate error message" do
@@ -166,6 +190,10 @@ describe "Acceptance: Creating a new client" do
 
     it "returns an error" do
       expect(response.status).to eq 400
+    end
+
+    it "returns json" do
+      expect(response.content_type).to eq "application/json"
     end
 
     it "gives name invalid error code" do

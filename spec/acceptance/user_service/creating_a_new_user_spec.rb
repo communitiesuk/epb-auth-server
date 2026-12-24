@@ -20,6 +20,10 @@ describe "Acceptance: Creating a new user" do
         expect(response.status).to eq 201
       end
 
+      it "returns json" do
+        expect(response.content_type).to eq "application/json"
+      end
+
       it "returns a valid user id" do
         expect(response.get(%i[data user id])).to be_a_valid_uuid
       end
@@ -55,6 +59,10 @@ describe "Acceptance: Creating a new user" do
         expect(response.status).to eq 422
       end
 
+      it "returns json" do
+        expect(response.content_type).to eq "application/json"
+      end
+
       it "gives email invalid error code" do
         expect(response.get([:code])).to eq "VALIDATION_ERROR"
       end
@@ -81,6 +89,10 @@ describe "Acceptance: Creating a new user" do
         expect(response.status).to eq 422
       end
 
+      it "returns json" do
+        expect(response.content_type).to eq "application/json"
+      end
+
       it "gives name invalid error code" do
         expect(response.get([:code])).to eq "VALIDATION_ERROR"
       end
@@ -98,6 +110,10 @@ describe "Acceptance: Creating a new user" do
       expect(response.status).to eq 401
     end
 
+    it "returns json" do
+      expect(response.content_type).to eq "application/json"
+    end
+
     it "fails with an appropriate error message" do
       expect(response.get([:code])).to eq "NOT_AUTHENTICATED"
     end
@@ -112,6 +128,10 @@ describe "Acceptance: Creating a new user" do
 
     it "fails with an appropriate code" do
       expect(response.status).to eq 403
+    end
+
+    it "returns json" do
+      expect(response.content_type).to eq "application/json"
     end
 
     it "fails with an appropriate error message" do

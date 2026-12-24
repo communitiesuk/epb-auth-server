@@ -24,6 +24,10 @@ describe "Acceptance: Updating a client" do
           expect(response.status).to eq 200
         end
 
+        it "returns json" do
+          expect(response.content_type).to eq "application/json"
+        end
+
         it "returns the name correctly" do
           expect(response.get(%i[data client name])).to eq "updated-client-name"
         end
@@ -92,6 +96,10 @@ describe "Acceptance: Updating a client" do
         it "fails with an appropriate code" do
           expect(response.status).to eq 401
         end
+
+        it "returns json" do
+          expect(response.content_type).to eq "application/json"
+        end
       end
     end
 
@@ -107,6 +115,10 @@ describe "Acceptance: Updating a client" do
 
         it "tells the user they are not authorised" do
           expect(response.status).to eq 403
+        end
+
+        it "returns json" do
+          expect(response.content_type).to eq "application/json"
         end
       end
     end
@@ -130,6 +142,10 @@ describe "Acceptance: Updating a client" do
 
         it "returns an error" do
           expect(response.status).to eq 422
+        end
+
+        it "returns json" do
+          expect(response.content_type).to eq "application/json"
         end
 
         it "gives name invalid error code" do
@@ -158,6 +174,10 @@ describe "Acceptance: Updating a client" do
 
         it "returns an error" do
           expect(response.status).to eq 422
+        end
+
+        it "returns json" do
+          expect(response.content_type).to eq "application/json"
         end
 
         it "gives name invalid error code" do
@@ -189,6 +209,10 @@ describe "Acceptance: Updating a client" do
 
         it "returns an error" do
           expect(response.status).to eq 422
+        end
+
+        it "returns json" do
+          expect(response.content_type).to eq "application/json"
         end
 
         it "gives name invalid error code" do
@@ -244,6 +268,10 @@ describe "Acceptance: Updating a client" do
           expect(response.status).to eq 200
         end
 
+        it "returns json" do
+          expect(response.content_type).to eq "application/json"
+        end
+
         it "returns a valid client id" do
           expect(response.get(%i[data client id])).to be_a_valid_uuid
         end
@@ -276,6 +304,10 @@ describe "Acceptance: Updating a client" do
           expect(response.status).to eq 200
         end
 
+        it "returns json" do
+          expect(response.content_type).to eq "application/json"
+        end
+
         it "returns an updated list of scopes" do
           expect(response.get(%i[data client scopes])).to eq %w[scope:two]
         end
@@ -288,6 +320,10 @@ describe "Acceptance: Updating a client" do
 
         it "fails with an appropriate code" do
           expect(response.status).to eq 401
+        end
+
+        it "returns json" do
+          expect(response.content_type).to eq "application/json"
         end
       end
     end
@@ -304,6 +340,10 @@ describe "Acceptance: Updating a client" do
 
         it "tells the user they are not authorised" do
           expect(response.status).to eq 403
+        end
+
+        it "returns json" do
+          expect(response.content_type).to eq "application/json"
         end
       end
     end
@@ -326,6 +366,10 @@ describe "Acceptance: Updating a client" do
 
         it "returns an error" do
           expect(response.status).to eq 422
+        end
+
+        it "returns json" do
+          expect(response.content_type).to eq "application/json"
         end
 
         it "gives name invalid error code" do
@@ -355,6 +399,10 @@ describe "Acceptance: Updating a client" do
           expect(response.status).to eq 422
         end
 
+        it "returns json" do
+          expect(response.content_type).to eq "application/json"
+        end
+
         it "gives name invalid error code" do
           expect(response.body[:errors].first[:code]).to eq "INVALID_REQUEST"
         end
@@ -380,6 +428,10 @@ describe "Acceptance: Updating a client" do
 
         it "returns an error" do
           expect(response.status).to eq 422
+        end
+
+        it "returns json" do
+          expect(response.content_type).to eq "application/json"
         end
 
         it "gives name invalid error code" do
@@ -409,6 +461,10 @@ describe "Acceptance: Updating a client" do
           expect(response.status).to eq 422
         end
 
+        it "returns json" do
+          expect(response.content_type).to eq "application/json"
+        end
+
         it "gives name invalid error code" do
           expect(response.body[:errors].first[:code]).to eq "INVALID_REQUEST"
         end
@@ -431,6 +487,10 @@ describe "Acceptance: Updating a client" do
 
         it "returns an error" do
           expect(response.status).to eq 400
+        end
+
+        it "returns json" do
+          expect(response.content_type).to eq "application/json"
         end
 
         it "gives name invalid error code" do

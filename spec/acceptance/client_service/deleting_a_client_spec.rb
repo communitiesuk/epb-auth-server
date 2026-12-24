@@ -27,6 +27,7 @@ describe "Acceptance: Deleting a client" do
 
       it "fails with an appropriate code" do
         expect(response.status).to eq 401
+        expect(response.content_type).to eq "application/json"
       end
 
       it "fails with an appropriate error message" do
@@ -45,6 +46,7 @@ describe "Acceptance: Deleting a client" do
 
       it "fails with an appropriate code" do
         expect(response.status).to eq 403
+        expect(response.content_type).to eq "application/json"
       end
 
       it "fails with an appropriate error message" do
