@@ -15,7 +15,7 @@ group :test do
   gem "simplecov", "~>1.3.3"
   gem "timecop"
   gem "uuid", "~> 2.3"
-  gem "webmock", "~> 5"
+  gem "webmock", "~> 6"
 end
 
 gem "acts_as_paranoid", "~> 0.10"
